@@ -30,3 +30,6 @@ Things you may want to cover:
 3. Add notes (rich text) to each contact.
 4. Upload an avatar image for each contact.
 5. View a dashboard showing the latest contacts and notes.
+
+* ruby 3.2.2
+* rails Rails 8.0.2
