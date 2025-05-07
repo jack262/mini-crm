@@ -1,0 +1,43 @@
+<!-- app/views/your_form_partial.html.erb -->
+<div class="nested-fields mb-4 p-4 border rounded-md relative"
+     data-controller="nested-form"
+     data-new-record="<%= f.object.new_record? %>">
+
+  <div class="flex justify-between items-start gap-4">
+    <div class="w-full">
+    
+      <!-- Notes Section -->
+      <h4 class="mt-6 font-semibold text-lg">Notes</h4>
+      <div data-controller="nested-note">
+        <div data-nested-note-target="container">
+          <%= f.fields_for :notes do |note_fields| %>
+            <div class="note-nested-fields mb-3 border p-2 rounded bg-gray-50">
+              <%= note_fields.rich_text_area :content, class: "w-full" %>
+              <%= note_fields.hidden_field :_destroy %>
+              <%= link_to "Remove Note", "#", class: "text-sm text-red-600", data: { action: "nested-note#remove" } %>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Template for new note -->
+        <div data-nested-note-target="template" style="display: none;">
+          <%= f.fields_for :notes, Note.new, child_index: "NEW_RECORD" do |note_fields| %>
+            <div class="note-nested-fields mb-3 border p-2 rounded bg-gray-50" data-new-record="true">
+              <%= note_fields.rich_text_area :content, class: "w-full" %>
+              <%= note_fields.hidden_field :_destroy %>
+              <%= link_to "Remove Note", "#", class: "text-sm text-red-600", data: { action: "nested-note#remove" } %>
+            </div>
+          <% end %>
+        </div>
+
+        <%= link_to "Add Note", "#", class: "text-sm text-blue-600 mt-2 inline-block", data: { action: "nested-note#add" } %>
+        <%= link_to "Remove Contact", "#",
+                  class: "text-sm text-red-600",
+                  data: { action: "nested-form#remove" } %>
+      </div>
+    </div>
+
+    <!-- Hidden destroy field for the contact -->
+    <%= f.hidden_field :_destroy %>
+  </div>
+</div>

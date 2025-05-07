@@ -1,0 +1,35 @@
+
+<%= form_with(model: company, class: "space-y-6 max-w-xl", data: { controller: "nested-form" }) do |form| %>
+ <% if company.errors.any? %>
+    <div id="error_explanation" class="bg-red-100 text-red-700 px-4 py-3 rounded-md shadow-sm">
+      <h2 class="font-semibold mb-2">
+        <%= pluralize(company.errors.count, "error") %> prohibited this company from being saved:
+      </h2>
+      <ul class="list-disc pl-5 space-y-1 text-sm">
+        <% company.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, class: "block text-sm font-medium text-gray-700" %>
+    <%= form.text_field :name, class: "mt-1 block w-full px-4 py-2 rounded-md border shadow-sm focus:ring-blue-500 focus:border-blue-500 #{company.errors[:name].any? ? 'border-red-400' : 'border-gray-300'}" %>
+    <% if company.errors[:name].any? %>
+      <p class="text-sm text-red-500 mt-1"><%= company.errors[:name].first %></p>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :industry, class: "block text-sm font-medium text-gray-700" %>
+    <%= form.text_field :industry, class: "mt-1 block w-full px-4 py-2 rounded-md border shadow-sm focus:ring-blue-500 focus:border-blue-500 #{company.errors[:industry].any? ? 'border-red-400' : 'border-gray-300'}" %>
+    <% if company.errors[:industry].any? %>
+      <p class="text-sm text-red-500 mt-1"><%= company.errors[:industry].first %></p>
+    <% end %>
+  </div>
+
+  <%= form.submit "Save Company", class: "w-full sm:w-auto px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-md shadow transition" %>
+  <%= link_to "Back to companies", companies_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+ 
+<% end %>

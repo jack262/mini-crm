@@ -1,0 +1,73 @@
+<%= form_with(model: [contact.company, contact], local: true, class: "space-y-6 max-w-xl") do |f| %>
+  <% if contact.errors.any? %>
+    <div id="error_explanation" class="bg-red-100 text-red-700 px-4 py-3 rounded-md shadow-sm">
+      <h2 class="font-semibold mb-2">
+        <%= pluralize(contact.errors.count, "error") %> prohibited this contact from being saved:
+      </h2>
+      <ul class="list-disc pl-5 space-y-1 text-sm">
+        <% contact.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-4">
+    <%= f.label :first_name, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :first_name, class: "mt-1 block w-full px-4 py-2 rounded-md border shadow-sm focus:ring-blue-500 focus:border-blue-500 border-gray-300"%>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :last_name, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.text_field :last_name, class: "mt-1 block w-full px-4 py-2 rounded-md border shadow-sm focus:ring-blue-500 focus:border-blue-500 border-gray-300"%>
+  </div>
+  
+  <div class="mb-4">
+    <%= f.label :email, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.email_field :email, class: "mt-1 block w-full px-4 py-2 rounded-md border shadow-sm focus:ring-blue-500 focus:border-blue-500 border-gray-300"%>
+  </div>
+  
+  <div class="mb-4">
+    <%= f.label :phone, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.telephone_field :phone, class: "mt-1 block w-full px-4 py-2 rounded-md border shadow-sm focus:ring-blue-500 focus:border-blue-500 border-gray-300" %>
+  </div>
+  
+  <div class="mb-4">
+    <%= f.label :avatar, class: "block text-sm font-medium text-gray-700" %>
+    <%= f.file_field :avatar, class: "mt-1 block w-full px-4 py-2 rounded-md border shadow-sm focus:ring-blue-500 focus:border-blue-500 border-gray-300" %>
+  </div>
+
+    <h4 class="mt-6 font-semibold text-lg">Notes</h4>
+    <div data-controller="nested-note">
+      <div data-nested-note-target="container">
+        <%= f.fields_for :notes do |note_fields| %>
+          <div class="note-nested-fields mb-3 border p-2 rounded bg-gray-50">
+            <%= note_fields.hidden_field :id %>
+            <%= note_fields.rich_text_area :content, class: "w-full" %>
+            <%= note_fields.hidden_field :_destroy %>
+            <%= link_to "Remove Note", "#", class: "text-sm text-red-600", data: { action: "nested-note#remove" } %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Template for new note -->
+      <div data-nested-note-target="template" style="display: none;">
+        <%= f.fields_for :notes, Note.new, child_index: "NEW_RECORD" do |note_fields| %>
+          <div class="note-nested-fields mb-3 border p-2 rounded bg-gray-50" data-new-record="true">
+            <%= note_fields.hidden_field :id %>
+            <%= note_fields.rich_text_area :content, class: "w-full" %>
+            <%= note_fields.hidden_field :_destroy %>
+            <%= link_to "Remove Note", "#", class: "text-sm text-red-600", data: { action: "nested-note#remove" } %>
+          </div>
+        <% end %>
+      </div>
+
+      <%= link_to "Add Note", "#", class: "text-sm text-blue-600 mt-2 inline-block", data: { action: "nested-note#add" } %>
+    </div>
+  
+  <div>
+    <%= f.submit "Save Contact", class: "w-full sm:w-auto px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-md shadow transition" %>
+  <%= link_to "Back to Contacts", company_contacts_path(contact.company), class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+
+  </div>
+<% end %>

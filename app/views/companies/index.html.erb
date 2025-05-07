@@ -1,0 +1,34 @@
+<% content_for :title, "Companies" %>
+
+<div class="w-full max-w-5xl mx-auto">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="flex justify-between items-center mb-5">
+    <h1 class="text-3xl font-bold text-gray-800">Companies</h1>
+    <%= link_to "Add New Company", new_company_path, class: "rounded-md px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium shadow transition duration-150" %>
+    <%= link_to "Back to Home", root_path, class: "rounded-md px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium shadow transition duration-150" %>
+  </div>
+
+  <% if @companies.any? %>
+    <div class="overflow-auto rounded-lg shadow space-y-6">
+      <table class="min-w-full divide-y divide-gray-200 bg-white">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">First Name</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Name</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% @companies.each do |company| %>
+            <%= render company %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-center my-10">No companies found.</p>
+  <% end %>
+</div>

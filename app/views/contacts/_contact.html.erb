@@ -1,0 +1,21 @@
+<tr id="<%= dom_id contact %>">
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><%= contact.first_name %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><%= contact.last_name %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><%= contact.email %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><%= contact.phone %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+    <% if contact.avatar.attached? %>
+      <%= image_tag contact.avatar.variant(resize_to_limit: [100, 100]) %>
+    <% else %>
+      <p>No photo uploaded</p>
+    <% end %>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900"><%= contact.company&.name || contact.company_id || 'N/A' %></td>
+  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 space-x-2">
+    <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
+      <%= link_to "Show", company_contact_path(contact.company, contact), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+      <%= link_to "Edit", edit_company_contact_path(contact.company, contact), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+      <%= button_to "Destroy", contact, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+  </td>
+</tr>
